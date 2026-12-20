@@ -7,13 +7,4 @@ export default defineConfig({
     reference: false,
     rules: false,
   },
-  future: {
-    v2ByteArrays: true,
-    v2ValueReturns: true,
-    v2FinishResults: true,
-    v2InoutReturns: true,
-    v2ResourceImports: true,
-    v2DefaultLibraries: true,
-    v2TreeShaking: true,
-  },
 });

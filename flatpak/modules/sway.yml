@@ -1,0 +1,36 @@
+name: sway
+buildsystem: meson
+modules:
+  - json-c.yml
+  - libinput.yml
+  - seatd.yml
+config-opts:
+  - --default-library=static
+  - --wrap-mode=nodownload
+  - -Dwerror=false
+  - -Dwlroots:werror=false
+  - -Dwlroots:xwayland=disabled
+  - -Dwlroots:backends=libinput
+  - -Dwlroots:renderers=[]
+  - -Dwlroots:allocators=[]
+  - -Dwlroots:examples=false
+  - -Dman-pages=disabled
+  - -Dtray=disabled
+  - -Dgdk-pixbuf=disabled
+  - -Dswaybar=false
+  - -Dswaynag=false
+  - -Ddefault-wallpaper=false
+  - -Dzsh-completions=false
+  - -Dbash-completions=false
+  - -Dfish-completions=false
+# Needed for headless tests, excluded from the packaged app.
+cleanup:
+  - "*"
+sources:
+  - type: archive
+    url: https://github.com/swaywm/sway/archive/refs/tags/1.12.tar.gz
+    sha256: 29ca7caac960d13e02d8213418d91a5422c7c23102a283ceab944c57c5e1efcf
+  - type: archive
+    url: https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.20.2/wlroots-0.20.2.tar.gz
+    sha256: 972c7ac44b17828f4702bfae7cd8347346a3fb5b2c1076cfa2c3fcedac5ec343
+    dest: subprojects/wlroots

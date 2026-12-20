@@ -2,6 +2,7 @@ node_modules/
 dist/
 out-tsc/
 *.log
+.gtkx/
 .flatpak-builder/
 .flatpak-dev/
 build-flatpak/

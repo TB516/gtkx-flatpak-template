@@ -9,7 +9,7 @@ const MainWindow = () => (
     defaultHeight={480}
     onCloseRequest={quit}
   >
-    <AdwToolbarView topBar={<AdwHeaderBar />}>
+    <AdwToolbarView top={<AdwHeaderBar />}>
       <GtkLabel cssClasses={["title-1"]}>Hello from GTKX</GtkLabel>
     </AdwToolbarView>
   </AdwApplicationWindow>

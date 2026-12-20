@@ -1,6 +1,6 @@
 # GTKX Flatpak app template
 
-A starter GTKX desktop app with TypeScript tooling, headless tests, and Flatpak packaging. Development commands and SSH editors use a shared Flatpak SDK sandbox through [flatpak-dev](https://github.com/TB516/flatpak-dev-cli).
+A starter GTKX desktop app with Effect, TypeScript tooling, headless tests, and Flatpak packaging. Development commands and SSH editors use a shared Flatpak SDK sandbox through [flatpak-dev](https://github.com/TB516/flatpak-dev-cli).
 
 ## Customize the app
 
@@ -16,7 +16,7 @@ The application manifest uses the local checkout as its source. Pin it to a repo
 The host needs mise, Flatpak, Flatpak Builder, the OpenSSH client tools, and a systemd user session. Install the runtime, SDK, and Node extension:
 
 ```sh
-flatpak install --user flathub org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.node24//25.08
+flatpak install --user flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.node26//26.08
 ```
 
 From this checkout, install the CLI pinned in `mise.toml` and run commands inside the SDK:
@@ -27,14 +27,15 @@ mise exec -- flatpak-dev run -- pnpm install --frozen-lockfile
 mise exec -- flatpak-dev run -- pnpm dev
 ```
 
-Use `pnpm check` to run code generation, type checking, linting, formatting checks, and tests:
+Use `pnpm check` to run code generation, type checking, linting, and formatting checks, and `pnpm test` to run headless UI tests:
 
 ```sh
 mise exec -- flatpak-dev run -- pnpm check
+mise exec -- flatpak-dev run -- pnpm test
 mise exec -- flatpak-dev run -- pnpm build
 ```
 
-`flatpak/.profile` configures persistent pnpm directories and disables GTK accessibility for development. Keep SDK extensions and build dependencies in the application manifest. Headless test tools are grouped under `flatpak/modules/gtkx-test-tools.yml` and removed from the packaged app.
+`flatpak/.profile` configures persistent pnpm directories and disables GTK accessibility for development. Keep SDK extensions and build dependencies in the application manifest. Headless test tools (headless `sway`) are grouped under `flatpak/modules/gtkx-test-tools.yml` and removed from the packaged app.
 
 ### Connect an editor
 
@@ -42,7 +43,7 @@ mise exec -- flatpak-dev run -- pnpm build
 mise exec -- flatpak-dev ssh config
 ```
 
-Add the printed `Include` line near the top of `~/.ssh/config`. Connect to the printed host from Zed, VS Code, or another SSH editor, then open the printed checkout path. Inside the editor's remote terminal, run `pnpm` commands directly.
+Add the printed `Include` line near the top of `~/.ssh/config`. Connect to the printed host from Zed or another SSH editor, then open the printed checkout path. Inside the editor's remote terminal, run `pnpm` commands directly.
 
 For a terminal from the host, use `mise exec -- flatpak-dev ssh connect`.
 

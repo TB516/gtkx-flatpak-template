@@ -1,24 +1,35 @@
 {
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
   "compilerOptions": {
-    "module": "Preserve",
-    "jsx": "react-jsx",
+    "target": "ES2024",
+    "module": "NodeNext",
     "noEmit": true,
-    "types": ["node"],
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
-    "isolatedModules": true,
     "erasableSyntaxOnly": true,
-    "exactOptionalPropertyTypes": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node", "react", "@gtkx/cli/env"],
+
+    "jsx": "react-jsx",
     "skipLibCheck": true,
     "paths": {
       "@gtkx/gi/*": ["./node_modules/.gtkx/gi/*/index.d.ts", "./node_modules/.gtkx/gi/*.d.ts"],
       "@gtkx/jsx/*": ["./node_modules/.gtkx/jsx/*/index.d.ts", "./node_modules/.gtkx/jsx/*.d.ts"]
-    }
+    },
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "diagnostics": false
+      }
+    ]
   },
+  "files": ["node_modules/.gtkx/env.d.ts"],
   "include": ["src", "tests", "*.config.ts"]
 }
