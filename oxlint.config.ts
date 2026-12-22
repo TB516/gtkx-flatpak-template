@@ -24,6 +24,7 @@ export default defineConfig({
     "effecttsgo/promise-all-in-effect": "error",
     "effecttsgo/promise-race-in-effect": "error",
     "effecttsgo/global-timers-in-effect": "error",
+    "effecttsgo/global-date-in-effect": "error",
     "effecttsgo/extends-native-error": "error",
     "effecttsgo/node-builtin-import": "error",
     "no-restricted-properties": [
