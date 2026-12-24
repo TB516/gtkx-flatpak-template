@@ -2,6 +2,8 @@ name: gtkx-app
 buildsystem: simple
 build-options:
   append-path: /usr/lib/sdk/node26/bin
+  env:
+    XDG_CACHE_HOME: /run/build/gtkx-app/.cache
   build-args:
     - --share=network
 build-commands:
@@ -27,3 +29,27 @@ sources:
       - dist
       - node_modules
       - out-tsc
+  - type: file
+    url: https://github.com/gtkx-org/glitter/releases/download/50.8/glitter-50.8-linux-x64.tar.xz
+    sha256: f6b9d25bb926e709867e8b08d1b27e3305e831dd4b326ed41ff26a14367b2b78
+    dest: .cache/gtkx/glitter/50.8
+    only-arches:
+      - x86_64
+  - type: file
+    url: https://github.com/gtkx-org/glitter/releases/download/50.8/glitter-50.8-linux-x64-gir.tar.xz
+    sha256: 7e769d387e74e03c1306ec2b0614339022f77f6445591c7a420d5ce395a48e57
+    dest: .cache/gtkx/glitter/50.8
+    only-arches:
+      - x86_64
+  - type: file
+    url: https://github.com/gtkx-org/glitter/releases/download/50.8/glitter-50.8-linux-arm64.tar.xz
+    sha256: 220070a8179378059ae2a824f7c38e7566d5bdea95d554d5e9fa1ebcc20a4dca
+    dest: .cache/gtkx/glitter/50.8
+    only-arches:
+      - aarch64
+  - type: file
+    url: https://github.com/gtkx-org/glitter/releases/download/50.8/glitter-50.8-linux-arm64-gir.tar.xz
+    sha256: 09f87e29de57cb358769fb4c4955646901a22faa7399b0145ac2b5adf8f4c65f
+    dest: .cache/gtkx/glitter/50.8
+    only-arches:
+      - aarch64
