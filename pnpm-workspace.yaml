@@ -1,18 +1,2 @@
 allowBuilds:
   "@swc/core": true
-minimumReleaseAgeExclude:
-  - "@gtkx/cairo@2.9.0"
-  - "@gtkx/cli@2.9.0"
-  - "@gtkx/codegen@2.9.0"
-  - "@gtkx/config@2.9.0"
-  - "@gtkx/css@2.9.0"
-  - "@gtkx/mcp@2.9.0"
-  - "@gtkx/native-linux-arm64-gnu@2.9.0"
-  - "@gtkx/native-linux-x64-gnu@2.9.0"
-  - "@gtkx/native@2.9.0"
-  - "@gtkx/react@2.9.0"
-  - "@gtkx/runtime@2.9.0"
-  - "@gtkx/testing@2.9.0"
-  - "@gtkx/utils@2.9.0"
-  - "@gtkx/vitest@2.9.0"
-  - create-gtkx@2.9.0
